@@ -1,0 +1,90 @@
+{
+  "ctx": [
+    {
+      "ctx": 512,
+      "kv_type": "f16",
+      "kv_formula_mib": 6.0,
+      "kv_log_mib": 6.0,
+      "compute_buf_mib": 306.02,
+      "peak_mem_mib": 488.171875
+    },
+    {
+      "ctx": 2048,
+      "kv_type": "f16",
+      "kv_formula_mib": 24.0,
+      "kv_log_mib": 24.0,
+      "compute_buf_mib": 307.52,
+      "peak_mem_mib": 506.0546875
+    },
+    {
+      "ctx": 8192,
+      "kv_type": "f16",
+      "kv_formula_mib": 96.0,
+      "kv_log_mib": 96.0,
+      "compute_buf_mib": 315.27,
+      "peak_mem_mib": 578.32421875
+    },
+    {
+      "ctx": 32768,
+      "kv_type": "f16",
+      "kv_formula_mib": 384.0,
+      "kv_log_mib": 384.0,
+      "compute_buf_mib": 337.52,
+      "peak_mem_mib": 867.75390625
+    },
+    {
+      "ctx": 512,
+      "kv_type": "q8_0",
+      "kv_formula_mib": 3.1875,
+      "kv_log_mib": 3.19,
+      "compute_buf_mib": 306.02,
+      "peak_mem_mib": 486.4609375
+    },
+    {
+      "ctx": 2048,
+      "kv_type": "q8_0",
+      "kv_formula_mib": 12.75,
+      "kv_log_mib": 12.75,
+      "compute_buf_mib": 307.52,
+      "peak_mem_mib": 496.80859375
+    },
+    {
+      "ctx": 8192,
+      "kv_type": "q8_0",
+      "kv_formula_mib": 51.0,
+      "kv_log_mib": 51.0,
+      "compute_buf_mib": 315.27,
+      "peak_mem_mib": 535.10546875
+    },
+    {
+      "ctx": 32768,
+      "kv_type": "q8_0",
+      "kv_formula_mib": 204.0,
+      "kv_log_mib": 204.0,
+      "compute_buf_mib": 337.52,
+      "peak_mem_mib": 689.15625
+    }
+  ],
+  "depth": [
+    {
+      "depth": 0,
+      "tg_tps": 31.397303,
+      "tg_std": 3.445204
+    },
+    {
+      "depth": 512,
+      "tg_tps": 28.554281,
+      "tg_std": 4.267587
+    },
+    {
+      "depth": 2048,
+      "tg_tps": 24.242818,
+      "tg_std": 1.451559
+    },
+    {
+      "depth": 8192,
+      "tg_tps": 13.074759,
+      "tg_std": 0.534603
+    }
+  ]
+}

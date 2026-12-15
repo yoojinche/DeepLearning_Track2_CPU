@@ -1,0 +1,22 @@
+[
+  {"id": 1,  "type": "계산", "q": "17 + 25는 얼마인가요?", "answers": ["42"]},
+  {"id": 2,  "type": "계산", "q": "What is 12 times 8?", "answers": ["96"]},
+  {"id": 3,  "type": "계산", "q": "144의 제곱근은 얼마인가요?", "answers": ["12"]},
+  {"id": 4,  "type": "계산", "q": "What is 100 minus 37?", "answers": ["63"]},
+  {"id": 5,  "type": "계산", "q": "A train travels at 60 km per hour. How many kilometers does it travel in 3 hours?", "answers": ["180"]},
+  {"id": 6,  "type": "상식", "q": "대한민국의 수도는 어디인가요?", "answers": ["서울", "Seoul"]},
+  {"id": 7,  "type": "상식", "q": "일본의 수도는 어디인가요?", "answers": ["도쿄", "동경", "Tokyo"]},
+  {"id": 8,  "type": "상식", "q": "What is the capital of France?", "answers": ["Paris", "파리"]},
+  {"id": 9,  "type": "상식", "q": "태양계에서 가장 큰 행성은 무엇인가요?", "answers": ["목성", "Jupiter"]},
+  {"id": 10, "type": "상식", "q": "What is the chemical formula of water?", "answers": ["H2O", "H₂O"]},
+  {"id": 11, "type": "상식", "q": "1년은 몇 개월인가요?", "answers": ["12"]},
+  {"id": 12, "type": "상식", "q": "Who wrote the play 'Romeo and Juliet'?", "answers": ["Shakespeare", "셰익스피어"]},
+  {"id": 13, "type": "상식", "q": "한글을 만든 조선의 왕은 누구인가요?", "answers": ["세종", "Sejong"]},
+  {"id": 14, "type": "상식", "q": "Which gas do plants absorb from the air for photosynthesis?", "answers": ["carbon dioxide", "CO2", "CO₂", "이산화탄소"]},
+  {"id": 15, "type": "상식", "q": "How many legs does a spider have?", "answers": ["8", "eight", "여덟"]},
+  {"id": 16, "type": "상식", "q": "What is the boiling point of water at sea level in degrees Celsius?", "answers": ["100"]},
+  {"id": 17, "type": "상식", "q": "가장 작은 소수(prime number)는 무엇인가요?", "answers": ["2"]},
+  {"id": 18, "type": "상식", "q": "1시간은 몇 분인가요?", "answers": ["60"]},
+  {"id": 19, "type": "번역", "q": "영어 단어 'apple'을 한국어로 번역하면 무엇인가요?", "answers": ["사과"]},
+  {"id": 20, "type": "번역", "q": "Translate the Korean word '고양이' into English.", "answers": ["cat"]}
+]

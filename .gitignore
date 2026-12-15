@@ -1,0 +1,15 @@
+# Downloaded tools and models (several GB; GitHub rejects files over 100 MB). Re-create them with README steps 3-4.
+tools/
+models/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local-only measurement attempts that are not part of the final results
+results/run0_balanced/
+results/speed_icloud_busy/
+
+# Submission archives and the report PDF
+*.zip
+*.pdf

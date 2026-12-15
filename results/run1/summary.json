@@ -1,0 +1,42 @@
+{
+  "f32": {
+    "precision": "FP32",
+    "file_mib": 1890.2583618164062,
+    "pp_tps": 67.924412,
+    "pp_std": 8.588169,
+    "tg_tps": 5.035756,
+    "tg_std": 0.823596,
+    "peak_mem_mib": 1989.2109375,
+    "correct": 15
+  },
+  "f16": {
+    "precision": "FP16",
+    "file_mib": 948.1021118164062,
+    "pp_tps": 75.388143,
+    "pp_std": 12.170191,
+    "tg_tps": 13.845217,
+    "tg_std": 1.270195,
+    "peak_mem_mib": 1047.19140625,
+    "correct": 15
+  },
+  "q8_0": {
+    "precision": "INT8 (Q8_0)",
+    "file_mib": 506.46636962890625,
+    "pp_tps": 94.529758,
+    "pp_std": 5.679268,
+    "tg_tps": 23.121366,
+    "tg_std": 1.335508,
+    "peak_mem_mib": 605.6796875,
+    "correct": 15
+  },
+  "q4_k_m": {
+    "precision": "INT4 (Q4_K_M)",
+    "file_mib": 379.37945556640625,
+    "pp_tps": 97.254035,
+    "pp_std": 2.490882,
+    "tg_tps": 22.860082,
+    "tg_std": 0.714922,
+    "peak_mem_mib": 508.078125,
+    "correct": 14
+  }
+}

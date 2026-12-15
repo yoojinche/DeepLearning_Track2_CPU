@@ -1,0 +1,215 @@
+[
+  {
+    "id": 1,
+    "type": "계산",
+    "q": "17 + 25는 얼마인가요?",
+    "answers": [
+      "42"
+    ],
+    "model_answer": "32입니다.",
+    "correct": false
+  },
+  {
+    "id": 2,
+    "type": "계산",
+    "q": "What is 12 times 8?",
+    "answers": [
+      "96"
+    ],
+    "model_answer": "96",
+    "correct": true
+  },
+  {
+    "id": 3,
+    "type": "계산",
+    "q": "144의 제곱근은 얼마인가요?",
+    "answers": [
+      "12"
+    ],
+    "model_answer": "144의 제곱근은 12입니다.",
+    "correct": true
+  },
+  {
+    "id": 4,
+    "type": "계산",
+    "q": "What is 100 minus 37?",
+    "answers": [
+      "63"
+    ],
+    "model_answer": "63",
+    "correct": true
+  },
+  {
+    "id": 5,
+    "type": "계산",
+    "q": "A train travels at 60 km per hour. How many kilometers does it travel in 3 hours?",
+    "answers": [
+      "180"
+    ],
+    "model_answer": "The train travels 180 kilometers in 3 hours.",
+    "correct": true
+  },
+  {
+    "id": 6,
+    "type": "상식",
+    "q": "대한민국의 수도는 어디인가요?",
+    "answers": [
+      "서울",
+      "Seoul"
+    ],
+    "model_answer": "대한민국의 수도는 서울입니다.",
+    "correct": true
+  },
+  {
+    "id": 7,
+    "type": "상식",
+    "q": "일본의 수도는 어디인가요?",
+    "answers": [
+      "도쿄",
+      "동경",
+      "Tokyo"
+    ],
+    "model_answer": "日本의 수도는Tokyo입니다.",
+    "correct": true
+  },
+  {
+    "id": 8,
+    "type": "상식",
+    "q": "What is the capital of France?",
+    "answers": [
+      "Paris",
+      "파리"
+    ],
+    "model_answer": "Paris.",
+    "correct": true
+  },
+  {
+    "id": 9,
+    "type": "상식",
+    "q": "태양계에서 가장 큰 행성은 무엇인가요?",
+    "answers": [
+      "목성",
+      "Jupiter"
+    ],
+    "model_answer": "일대기 행성입니다.",
+    "correct": false
+  },
+  {
+    "id": 10,
+    "type": "상식",
+    "q": "What is the chemical formula of water?",
+    "answers": [
+      "H2O",
+      "H₂O"
+    ],
+    "model_answer": "Water has the chemical formula H2O.",
+    "correct": true
+  },
+  {
+    "id": 11,
+    "type": "상식",
+    "q": "1년은 몇 개월인가요?",
+    "answers": [
+      "12"
+    ],
+    "model_answer": "1년은 184桁월입니다.",
+    "correct": false
+  },
+  {
+    "id": 12,
+    "type": "상식",
+    "q": "Who wrote the play 'Romeo and Juliet'?",
+    "answers": [
+      "Shakespeare",
+      "셰익스피어"
+    ],
+    "model_answer": "William Shakespeare wrote \"Romeo and Juliet.\"",
+    "correct": true
+  },
+  {
+    "id": 13,
+    "type": "상식",
+    "q": "한글을 만든 조선의 왕은 누구인가요?",
+    "answers": [
+      "세종",
+      "Sejong"
+    ],
+    "model_answer": "한국어를 만든 조선의 왕인은 김일성입니다.",
+    "correct": false
+  },
+  {
+    "id": 14,
+    "type": "상식",
+    "q": "Which gas do plants absorb from the air for photosynthesis?",
+    "answers": [
+      "carbon dioxide",
+      "CO2",
+      "CO₂",
+      "이산화탄소"
+    ],
+    "model_answer": "Water. Plants absorb water from the air during photosynthesis to produce glucose and oxygen.",
+    "correct": false
+  },
+  {
+    "id": 15,
+    "type": "상식",
+    "q": "How many legs does a spider have?",
+    "answers": [
+      "8",
+      "eight",
+      "여덟"
+    ],
+    "model_answer": "A spider has eight legs.",
+    "correct": true
+  },
+  {
+    "id": 16,
+    "type": "상식",
+    "q": "What is the boiling point of water at sea level in degrees Celsius?",
+    "answers": [
+      "100"
+    ],
+    "model_answer": "The boiling point of water at sea level is 100°C.",
+    "correct": true
+  },
+  {
+    "id": 17,
+    "type": "상식",
+    "q": "가장 작은 소수(prime number)는 무엇인가요?",
+    "answers": [
+      "2"
+    ],
+    "model_answer": "가장 작은 소수는 2입니다.",
+    "correct": true
+  },
+  {
+    "id": 18,
+    "type": "상식",
+    "q": "1시간은 몇 분인가요?",
+    "answers": [
+      "60"
+    ],
+    "model_answer": "1시간은 60분입니다.",
+    "correct": true
+  },
+  {
+    "id": 19,
+    "type": "번역",
+    "q": "영어 단어 'apple'을 한국어로 번역하면 무엇인가요?",
+    "answers": [
+      "사과"
+    ],
+    "model_answer": "한국어로 \"apple\"를 번역할 수 있습니다: \"사과\" (sapok)",
+    "correct": true
+  },
+  {
+    "id": 20,
+    "type": "번역",
+    "q": "Translate the Korean word '고양이' into English.",
+    "answers": [
+      "cat"
+    ],
+    "model_answer": "Poodle.",
+    "correct": false
+  }
+]
