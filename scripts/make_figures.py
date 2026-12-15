@@ -1,7 +1,7 @@
 """보고서용 그림 만들기 (측정 결과 json에서 바로 그린다)
 
 그림 1: KV cache 크기 vs 컨텍스트 길이 (results/kv_cache.json)
-그림 2: 정밀도별 파일 크기와 생성 속도, FP32 기준 비율 (results/final_summary.json)
+그림 2: 정밀도별 생성 속도 (FP32 대비) vs 가중치 크기만으로 예상한 속도 (results/final_summary.json)
 
 사용법: python scripts/make_figures.py
 결과: results/figures/fig1_kv_cache.png, results/figures/fig2_precision.png
@@ -84,30 +84,33 @@ def fig_precision():
     s = json.loads((RES / "final_summary.json").read_text(encoding="utf-8"))
     order = ["f32", "f16", "q8_0", "q4_k_m"]
     names = ["FP32", "FP16", "INT8\n(Q8_0)", "INT4\n(Q4_K_M)"]
-    size = [s[p]["file_mib"] / s["f32"]["file_mib"] for p in order]
-    speed = [s[p]["tg_tps"] / s["f32"]["tg_tps"] for p in order]
+    ideal = [s["f32"]["file_mib"] / s[p]["file_mib"] for p in order]   # 가중치 읽는 양에 반비례할 때
+    meas = [s[p]["tg_tps"] / s["f32"]["tg_tps"] for p in order]
+    lo = [min(s[p]["tg_ratio_runs"]) for p in order]
+    hi = [max(s[p]["tg_ratio_runs"]) for p in order]
+    n = len(s["f32"]["tg_runs"])
 
     fig, ax = plt.subplots(figsize=(7.2, 3.8), dpi=200)
     style(ax)
-    x = range(len(order))
+    x = list(range(len(order)))
     w = 0.36
-    for off, vals, color, label in [(-w / 2, size, BLUE, "파일 크기"), (w / 2, speed, ORANGE, "생성 속도")]:
-        bars = ax.bar([i + off for i in x], vals, width=w, color=color, edgecolor="white", linewidth=2,
-                      label=label, zorder=2)
-        for b, v in zip(bars, vals):
-            ax.text(b.get_x() + b.get_width() / 2, v + 0.04, f"{v:.2f}", ha="center", va="bottom",
-                    fontsize=9, color=TEXT)
+    b1 = ax.bar([i - w / 2 for i in x], ideal, width=w, color=BLUE, edgecolor="white", linewidth=2,
+                label="예상: 가중치 크기에 반비례 (메모리가 병목일 때)", zorder=2)
+    b2 = ax.bar([i + w / 2 for i in x], meas, width=w, color=ORANGE, edgecolor="white", linewidth=2,
+                label=f"측정: 생성 속도 ({n}번 평균, 선은 최소 ~ 최대)", zorder=2)
+    ax.vlines([i + w / 2 for i in x], lo, hi, color=TEXT, linewidth=1.2, zorder=3)
+    for b, v in zip(b1, ideal):
+        ax.text(b.get_x() + b.get_width() / 2, v + 0.08, f"{v:.2f}", ha="center", va="bottom", fontsize=9, color=TEXT)
+    for b, v, top in zip(b2, meas, hi):   # 측정값은 범위 선 위에 적는다
+        ax.text(b.get_x() + b.get_width() / 2, top + 0.08, f"{v:.2f}", ha="center", va="bottom", fontsize=9, color=TEXT)
     ax.axhline(1, color=AXIS, linewidth=1, zorder=1)
-    ax.set_xticks(list(x), names)
-    ax.set_ylim(0, 2.6)
-    ax.set_ylabel("FP32 대비 비율 (배)")
-    ax.legend(loc="upper left", frameon=False, ncol=1, fontsize=9.5)
-    ax.text(2.5, 2.4, "FP16부터 속도가 더 늘지 않음 (약 2배에서 멈춤)", ha="center", va="center",
-            fontsize=9, color=TEXT)
-    ax.plot([1.18, 3.18], [2.28, 2.28], color=TEXT2, linewidth=0.8)
-    ax.set_title("가중치는 계속 작아지지만, 생성 속도는 FP16에서 멈춘다", loc="left", fontsize=12,
-                 fontweight="bold", pad=22)
-    ax.text(0, 1.03, f"FP32 기준: 파일 {s['f32']['file_mib']:.0f} MiB, 생성 {s['f32']['tg_tps']:.1f} token/s · 속도는 2번 측정한 평균",
+    ax.set_xticks(x, names)
+    ax.set_ylim(0, 5.9)
+    ax.set_ylabel("FP32 대비 속도 (배)")
+    ax.legend(loc="upper left", frameon=False, ncol=1, fontsize=9)
+    ax.set_title("FP16까지는 예상대로 2배, 그보다 작게 줄이면 예상만큼 빨라지지 않는다", loc="left",
+                 fontsize=11.5, fontweight="bold", pad=22)
+    ax.text(0, 1.03, f"FP32 기준: 파일 {s['f32']['file_mib']:.0f} MiB, 생성 {s['f32']['tg_tps']:.1f} token/s · 스레드 4",
             transform=ax.transAxes, fontsize=8.5, color=TEXT2)
     fig.tight_layout()
     fig.savefig(OUT / "fig2_precision.png", facecolor="white")

@@ -1,7 +1,7 @@
 """두 번 측정한 결과의 평균으로 최종 표를 만든다.
 
 - 파일 크기, 최대 메모리, 정확도: results/run1, results/run2 의 summary.json (measure.py 결과)
-- 속도: results/speed/run1.json, run2.json 이 있으면 그것을 쓴다 (speed.py 결과).
+- 속도: results/speed/run*.json 이 있으면 모두의 평균을 쓴다 (speed.py 결과).
   없으면 summary.json 안의 속도를 쓴다.
 
 사용법: python scripts/average_runs.py
@@ -20,21 +20,22 @@ def load(path):
 
 
 runs = [load(RES / d / "summary.json") for d in ["run1", "run2"]]
-speed_files = [RES / "speed" / f"{d}.json" for d in ["run1", "run2"]]
-speeds = [load(f) for f in speed_files] if all(f.exists() for f in speed_files) else runs
+speed_files = sorted((RES / "speed").glob("run*.json"), key=lambda f: int(f.stem[3:]))
+speeds = [load(f) for f in speed_files] if speed_files else runs
 
 final = {}
 for p in PRECISIONS:
     a, b = runs[0][p], runs[1][p]
-    sa, sb = speeds[0][p], speeds[1][p]
     final[p] = {
         "precision": a["precision"],
         "file_mib": a["file_mib"],
         "peak_mem_mib": (a["peak_mem_mib"] + b["peak_mem_mib"]) / 2,
-        "pp_tps": (sa["pp_tps"] + sb["pp_tps"]) / 2,
-        "tg_tps": (sa["tg_tps"] + sb["tg_tps"]) / 2,
-        "pp_runs": [sa["pp_tps"], sb["pp_tps"]],
-        "tg_runs": [sa["tg_tps"], sb["tg_tps"]],
+        "pp_tps": sum(r[p]["pp_tps"] for r in speeds) / len(speeds),
+        "tg_tps": sum(r[p]["tg_tps"] for r in speeds) / len(speeds),
+        "pp_runs": [r[p]["pp_tps"] for r in speeds],
+        "tg_runs": [r[p]["tg_tps"] for r in speeds],
+        # 같은 회차의 FP32 대비 생성 속도 배수
+        "tg_ratio_runs": [r[p]["tg_tps"] / r["f32"]["tg_tps"] for r in speeds],
         "correct": [a["correct"], b["correct"]],
     }
 
@@ -78,15 +79,17 @@ for p in PRECISIONS:
         f"생성 {r['tg_tps']:.1f} / prompt {r['pp_tps']:.1f} | "
         f"정답 {acc}, FP32와 같은 답 {same}/{n} | "
         f"{BPW[p]} BPW, 생성 속도 FP32의 {r['tg_tps'] / base['tg_tps']:.2f}배 |")
-lines += ["", "### 속도 자세히 (괄호 안은 1차 / 2차 측정값)", "",
-          "| 정밀도 | prompt 처리 (token/s) | 생성 (token/s) |", "|---|---|---|"]
+lines += ["", f"### 속도 자세히 ({len(speeds)}번 측정의 평균, 괄호 안은 최소 ~ 최대)", "",
+          "| 정밀도 | prompt 처리 (token/s) | 생성 (token/s) | 생성 속도 FP32 대비 (배) |", "|---|---|---|---|"]
 for p in PRECISIONS:
     r = final[p]
-    lines.append(f"| {r['precision']} | {r['pp_tps']:.1f} ({r['pp_runs'][0]:.1f} / {r['pp_runs'][1]:.1f}) | "
-                 f"{r['tg_tps']:.1f} ({r['tg_runs'][0]:.1f} / {r['tg_runs'][1]:.1f}) |")
+    rr = r["tg_ratio_runs"]
+    lines.append(f"| {r['precision']} | {r['pp_tps']:.1f} ({min(r['pp_runs']):.1f} ~ {max(r['pp_runs']):.1f}) | "
+                 f"{r['tg_tps']:.1f} ({min(r['tg_runs']):.1f} ~ {max(r['tg_runs']):.1f}) | "
+                 f"{r['tg_tps'] / base['tg_tps']:.2f} ({min(rr):.2f} ~ {max(rr):.2f}) |")
 table = "\n".join(lines)
-note = ("\n\nMB는 MiB(2^20 바이트) 기준. 속도는 2번 측정한 평균 "
-        "(1차는 FP32 → INT4, 2차는 INT4 → FP32 순서). 스레드 4, 컨텍스트 2048.\n"
+note = (f"\n\nMB는 MiB(2^20 바이트) 기준. 속도는 {len(speeds)}번 측정한 평균 "
+        "(홀수 회차는 FP32 → INT4, 짝수 회차는 INT4 → FP32 순서). 스레드 4, 컨텍스트 2048.\n"
         "정확도: 직접 만든 20문항(eval/questions.json)의 정답 수. "
         "\"FP32와 같은 답\"은 FP32와 글자까지 똑같은 답을 낸 문항 수.\n")
 (RES / "final_table.md").write_text(table + note, encoding="utf-8")
